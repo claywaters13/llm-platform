@@ -1,0 +1,28 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Cost overview - LLM Router{% endblock %}
+{% block content %}
+<h1>Cost overview</h1>
+<form method="get" class="filters">
+    <label>From <input type="date" name="date_from" value="{{ date_from or '' }}"></label>
+    <label>To <input type="date" name="date_to" value="{{ date_to or '' }}"></label>
+    <button type="submit">Apply</button>
+</form>
+<p><strong>Total cost:</strong> ${{ "%.4f"|format(overview.total_cost) }} &nbsp; <strong>Requests:</strong> {{ overview.request_count }}</p>
+<table class="table">
+    <thead>
+        <tr><th>Model</th><th>Total cost</th><th>Requests</th></tr>
+    </thead>
+    <tbody>
+        {% for row in overview.by_model %}
+        <tr>
+            <td>{{ row.model or '-' }}</td>
+            <td>${{ "%.4f"|format(row.total_cost) }}</td>
+            <td>{{ row.request_count }}</td>
+        </tr>
+        {% endfor %}
+        {% if not overview.by_model %}
+        <tr><td colspan="3">No data</td></tr>
+        {% endif %}
+    </tbody>
+</table>
+{% endblock %}

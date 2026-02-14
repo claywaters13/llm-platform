@@ -1,0 +1,12 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Dashboard - LLM Router{% endblock %}
+{% block content %}
+<h1>LLM Router Dashboard</h1>
+<p>View cost and usage data from the database.</p>
+<ul class="card-list">
+    <li><a href="/v1/dashboard/costs">Cost overview</a> – Total cost and breakdown by model</li>
+    <li><a href="/v1/dashboard/costs/by-client">Cost by client</a> – Cost and request count per client</li>
+    <li><a href="/v1/dashboard/costs/by-conversation">Cost by conversation</a> – Cost per conversation</li>
+    <li><a href="/v1/dashboard/costs/by-request">Cost by request</a> – Per-request cost list</li>
+</ul>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Cost by request - LLM Router{% endblock %}
+{% block content %}
+<h1>Cost by request</h1>
+<form method="get" class="filters">
+    <label>Client ID <input type="text" name="client_id" value="{{ client_id or '' }}" placeholder="optional"></label>
+    <label>Limit <input type="number" name="limit" value="{{ limit }}" min="1" max="500"></label>
+    <button type="submit">Apply</button>
+</form>
+<table class="table">
+    <thead>
+        <tr><th>Request ID</th><th>Client ID</th><th>Conversation ID</th><th>Model</th><th>Cost</th><th>Timestamp</th></tr>
+    </thead>
+    <tbody>
+        {% for row in rows %}
+        <tr>
+            <td>{{ row.request_id }}</td>
+            <td>{{ row.client_id }}</td>
+            <td>{{ row.conversation_id or '-' }}</td>
+            <td>{{ row.model_used or '-' }}</td>
+            <td>${{ "%.4f"|format(row.cost) }}</td>
+            <td>{{ row.timestamp or '-' }}</td>
+        </tr>
+        {% endfor %}
+        {% if not rows %}
+        <tr><td colspan="6">No data</td></tr>
+        {% endif %}
+    </tbody>
+</table>
+{% endblock %}

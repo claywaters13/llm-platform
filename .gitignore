@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+*.db
+test_llm_routing.db
+.pytest_cache/
+.coverage
+htmlcov/
+.llm_cache/

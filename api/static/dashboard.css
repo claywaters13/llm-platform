@@ -1,0 +1,17 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; margin: 0; padding: 0; background: #f5f5f5; }
+.nav { background: #333; padding: 0.75rem 1rem; }
+.nav a { color: #fff; margin-right: 1rem; text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+.main { max-width: 960px; margin: 0 auto; padding: 1.5rem; background: #fff; min-height: 80vh; }
+h1 { margin-top: 0; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { border: 1px solid #ddd; padding: 0.5rem 0.75rem; text-align: left; }
+.table th { background: #f0f0f0; }
+.table tbody tr:nth-child(even) { background: #f9f9f9; }
+.filters { margin-bottom: 1rem; }
+.filters label { margin-right: 1rem; }
+.filters input, .filters button { padding: 0.35rem 0.5rem; }
+.card-list { list-style: none; padding: 0; }
+.card-list li { margin-bottom: 0.75rem; }
+.card-list a { font-weight: 500; }

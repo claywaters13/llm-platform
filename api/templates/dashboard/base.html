@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LLM Router Dashboard{% endblock %}</title>
+    <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+    <nav class="nav">
+        <a href="/v1/dashboard">Dashboard</a>
+        <a href="/v1/dashboard/costs">Cost overview</a>
+        <a href="/v1/dashboard/costs/by-client">Cost by client</a>
+        <a href="/v1/dashboard/costs/by-conversation">Cost by conversation</a>
+        <a href="/v1/dashboard/costs/by-request">Cost by request</a>
+    </nav>
+    <main class="main">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
