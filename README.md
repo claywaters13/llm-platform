@@ -1,6 +1,12 @@
 # LLM Router
 
-Hybrid LLM router with cost tracking, client validation, conversation context, response caching, and a cost dashboard.
+A prototype LLM gateway I built in February 2026 to work through what a routing layer
+actually has to own: complexity-based model selection, per-request cost attribution, cache
+economics, and conversation state. It is a working prototype with tests, not a maintained
+service, and the provider abstraction only has an OpenAI adapter behind it.
+
+Hybrid LLM router with cost tracking, client validation, conversation context, response
+caching, and a cost dashboard.
 
 ## Local setup (SQLite)
 
@@ -35,21 +41,21 @@ Hybrid LLM router with cost tracking, client validation, conversation context, r
    ```
 
 6. **Dashboard (cost views)**
-   - http://localhost:8000/v1/dashboard — index with links
-   - http://localhost:8000/v1/dashboard/costs — cost overview
-   - http://localhost:8000/v1/dashboard/costs/by-client — cost by client
-   - http://localhost:8000/v1/dashboard/costs/by-conversation — cost by conversation
-   - http://localhost:8000/v1/dashboard/costs/by-request — cost by request
+   - Index with links: http://localhost:8000/v1/dashboard
+   - Cost overview: http://localhost:8000/v1/dashboard/costs
+   - Cost by client: http://localhost:8000/v1/dashboard/costs/by-client
+   - Cost by conversation: http://localhost:8000/v1/dashboard/costs/by-conversation
+   - Cost by request: http://localhost:8000/v1/dashboard/costs/by-request
 
 ## Features
 
-- **Required client_id** — validated against DB; register clients via `POST /v1/clients`.
-- **Optional conversation_id** — when omitted, a new conversation is created and returned in the response for follow-up requests.
-- **Default adaptive strategy** — routes simple requests to cheaper models and complex ones to capable models.
-- **Optional model or strategy** — pass `model` or `strategy` in the request body.
-- **Response caching** — in-memory cache with TTL to avoid duplicate API calls.
-- **Cost tracking** — stored per request; view in dashboard or via `GET /v1/costs`.
-- **SQLite** — default DB; set `DATABASE_URL` for PostgreSQL in production.
+- **Required client_id.** Validated against the DB. Register clients via `POST /v1/clients`.
+- **Optional conversation_id.** When omitted, a new conversation is created and returned in the response for follow-up requests.
+- **Default adaptive strategy.** Routes simple requests to cheaper models and complex ones to capable models.
+- **Optional model or strategy.** Pass `model` or `strategy` in the request body.
+- **Response caching.** In-memory cache with TTL to avoid duplicate API calls.
+- **Cost tracking.** Stored per request. View in the dashboard or via `GET /v1/costs`.
+- **SQLite.** Default DB. Set `DATABASE_URL` for PostgreSQL in production.
 
 ## Tests
 
